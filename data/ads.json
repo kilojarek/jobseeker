@@ -2225,7 +2225,7 @@
   "url": "https://bazaogloszen.nauka.gov.pl/oferta/adiunkt-lub-adiunktka-1547/"
  },
  "Polish ministry database:adiunkt-lub-adiunktka-1564": {
-  "added": "2026-12-25T12:16:22+00:00",
+  "added": "2026-12-25T13:49:00+00:00",
   "appeal": "",
   "closes": "2027-01-13",
   "contract": "not stated",
@@ -2234,15 +2234,15 @@
   "judged": "2026-12-25",
   "listed": "2026-12-25",
   "listed_title": "Adiunkt lub adiunktka",
-  "near_miss": "Leans towards laboratory work, with cell or tissue culture and chemical imaging preferred",
+  "near_miss": "",
   "number": 8,
   "pay": "",
   "place": "Lublin",
-  "reason": "Full-time research post in Lublin asking for a doctorate in medical or natural sciences and research experience in biotechnology and molecular biology. The work covers research or helping to train doctoral students.",
+  "reason": "Full-time adiunkt post in Lublin centred on biotechnology and molecular biology, open to PhDs in the natural sciences and with no habilitation requirement. It is a research post with some involvement in doctoral training; cell culture and chemical imaging skills are desirable, not essential.",
   "seen": "2026-12-25",
   "source": "Polish ministry database",
-  "state": "to read",
-  "strength": 2,
+  "state": "hit",
+  "strength": 3,
   "tabs": [
    "PL"
   ],
@@ -3706,9 +3706,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Tenure-Track Assistant/Associate Professor in Biology",
-  "url": "https://www.jobs.ac.uk/job/DTL269/tenure-track-assistant-associate-professor-in-biology"
+  "url": "https://www.jobs.ac.uk/job/DTL269/tenure-track-assistant-associate-professor-in-biology",
+  "why_not": "Advert text is missing"
  },
  "jobs.ac.uk:DTL290": {
   "listed": "2026-12-25",
@@ -3775,11 +3776,27 @@
   "url": "https://www.jobs.ac.uk/job/DTM029/academic-quality-and-compliance-manager"
  },
  "jobs.ac.uk:DTM143": {
+  "added": "2026-12-25T13:49:00+00:00",
+  "appeal": "",
+  "closes": "2027-01-03",
+  "contract": "permanent",
+  "contract_length": "",
+  "employer": "University of Leeds",
   "judged": "2026-12-25",
   "listed": "2026-12-25",
+  "listed_title": "Lecturer in Zoology or Animal Science",
+  "near_miss": "Lecturer grade, not senior lecturer or above",
+  "number": 9,
+  "pay": "£51,753 to £59,966",
+  "place": "Leeds",
+  "reason": "Permanent, full-time research and teaching post in the School of Biology, with animal genetics, genomics and evolutionary computational biology among its priority areas.",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "near",
+  "strength": 2,
+  "tabs": [
+   "UK"
+  ],
   "title": "Lecturer in Zoology or Animal Science",
   "url": "https://www.jobs.ac.uk/job/DTM143/lecturer-in-zoology-or-animal-science"
  },
@@ -3940,9 +3957,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Professor (Teaching Focussed)",
-  "url": "https://www.jobs.ac.uk/job/DTN703/associate-professor-teaching-focussed"
+  "url": "https://www.jobs.ac.uk/job/DTN703/associate-professor-teaching-focussed",
+  "why_not": "Advert text is missing"
  },
  "jobs.ac.uk:DTN943": {
   "listed": "2026-12-25",
@@ -3981,18 +3999,20 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Head of School, School of Health and Life Sciences",
-  "url": "https://www.jobs.ac.uk/job/DTO371/head-of-school-school-of-health-and-life-sciences"
+  "url": "https://www.jobs.ac.uk/job/DTO371/head-of-school-school-of-health-and-life-sciences",
+  "why_not": "Head of school post based in Ningbo, China"
  },
  "jobs.ac.uk:DTO550": {
   "judged": "2026-12-25",
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Head of Faculty - City Hub",
-  "url": "https://www.jobs.ac.uk/job/DTO550/head-of-faculty-city-hub"
+  "url": "https://www.jobs.ac.uk/job/DTO550/head-of-faculty-city-hub",
+  "why_not": "Further education college management post in Nottingham"
  },
  "jobs.ac.uk:DTP102": {
   "listed": "2026-12-25",
@@ -4231,9 +4251,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "University Assistant Professor/Associate Professor",
-  "url": "https://www.jobs.ac.uk/job/DTQ482/university-assistant-professor-associate-professor"
+  "url": "https://www.jobs.ac.uk/job/DTQ482/university-assistant-professor-associate-professor",
+  "why_not": "Research-led computational crop biology post based in Cambridge"
  },
  "jobs.ac.uk:DTQ499": {
   "listed": "2026-12-25",
@@ -4416,9 +4437,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Faculty Position in the Academy of Life and Natural Sciences (Any Rank)",
-  "url": "https://www.jobs.ac.uk/job/DTR664/faculty-position-in-the-academy-of-life-and-natural-sciences-any-rank"
+  "url": "https://www.jobs.ac.uk/job/DTR664/faculty-position-in-the-academy-of-life-and-natural-sciences-any-rank",
+  "why_not": "Based in Suzhou, China"
  },
  "jobs.ac.uk:DTR737": {
   "listed": "2026-12-25",
@@ -4793,9 +4815,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Deputy Head",
-  "url": "https://www.jobs.ac.uk/job/DTT902/deputy-head"
+  "url": "https://www.jobs.ac.uk/job/DTT902/deputy-head",
+  "why_not": "Further education campus management post in Nottingham"
  },
  "jobs.ac.uk:DTT951": {
   "listed": "2026-12-25",
@@ -4954,9 +4977,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Lecturer / Associate Professor in Artificial Intelligence for Biomolecular Design & Molecular Interactions",
-  "url": "https://www.jobs.ac.uk/job/DTU123/lecturer-associate-professor-in-artificial-intelligence-for-biomolecular-design-and-molecular-interactions"
+  "url": "https://www.jobs.ac.uk/job/DTU123/lecturer-associate-professor-in-artificial-intelligence-for-biomolecular-design-and-molecular-interactions",
+  "why_not": "Research-led post in AI biomolecular design, London"
  },
  "jobs.ac.uk:DTU138": {
   "listed": "2026-12-25",
@@ -5059,9 +5083,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Dean (Professional Education), Imperial Business School",
-  "url": "https://www.jobs.ac.uk/job/DTU577/associate-dean-professional-education-imperial-business-school"
+  "url": "https://www.jobs.ac.uk/job/DTU577/associate-dean-professional-education-imperial-business-school",
+  "why_not": "Business school post leading MBA and executive education"
  },
  "jobs.ac.uk:DTU600": {
   "listed": "2026-12-25",
@@ -5636,27 +5661,30 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Head of Careers Education & College Partnership",
-  "url": "https://www.jobs.ac.uk/job/DTV688/head-of-careers-education-and-college-partnership"
+  "url": "https://www.jobs.ac.uk/job/DTV688/head-of-careers-education-and-college-partnership",
+  "why_not": "Careers and employability leadership focused on creative industries"
  },
  "jobs.ac.uk:DTV690": {
   "judged": "2026-12-25",
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Dean - Academic and Teaching and Learning",
-  "url": "https://www.jobs.ac.uk/job/DTV690/associate-dean-academic-and-teaching-and-learning"
+  "url": "https://www.jobs.ac.uk/job/DTV690/associate-dean-academic-and-teaching-and-learning",
+  "why_not": "Academic management post at a small London film school"
  },
  "jobs.ac.uk:DTV698": {
   "judged": "2026-12-25",
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Lecturer/Senior Lecturer in Basic Sciences",
-  "url": "https://www.jobs.ac.uk/job/DTV698/lecturer-senior-lecturer-in-basic-sciences"
+  "url": "https://www.jobs.ac.uk/job/DTV698/lecturer-senior-lecturer-in-basic-sciences",
+  "why_not": "London research post requiring a record of external funding"
  },
  "jobs.ac.uk:DTV703": {
   "listed": "2026-12-25",
@@ -6039,9 +6067,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Vice-Dean and Head of the School of Natural Sciences",
-  "url": "https://www.jobs.ac.uk/job/DTW633/vice-dean-and-head-of-the-school-of-natural-sciences"
+  "url": "https://www.jobs.ac.uk/job/DTW633/vice-dean-and-head-of-the-school-of-natural-sciences",
+  "why_not": "Executive head of a large physical sciences and mathematics school"
  },
  "jobs.ac.uk:DTW638": {
   "listed": "2026-12-25",
@@ -6528,9 +6557,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Senior Lecturer - Academic Learning Technologist",
-  "url": "https://www.jobs.ac.uk/job/DTX599/senior-lecturer-academic-learning-technologist"
+  "url": "https://www.jobs.ac.uk/job/DTX599/senior-lecturer-academic-learning-technologist",
+  "why_not": "Learning technology post in a medical faculty in Buckingham"
  },
  "jobs.ac.uk:DTX620": {
   "listed": "2026-12-25",
@@ -6641,9 +6671,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Educational Impact Evaluation Researcher",
-  "url": "https://www.jobs.ac.uk/job/DTX879/educational-impact-evaluation-researcher"
+  "url": "https://www.jobs.ac.uk/job/DTX879/educational-impact-evaluation-researcher",
+  "why_not": "Officer-level evaluation post in Oxford, paying up to £40,704 pro rata"
  },
  "jobs.ac.uk:DTX882": {
   "listed": "2026-12-25",
@@ -6738,9 +6769,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Head of Impact",
-  "url": "https://www.jobs.ac.uk/job/DTX993/head-of-impact"
+  "url": "https://www.jobs.ac.uk/job/DTX993/head-of-impact",
+  "why_not": "Twelve-month parental leave cover in Bath"
  },
  "jobs.ac.uk:DTX994": {
   "listed": "2026-12-25",
@@ -6859,9 +6891,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Lecturer / Lecturer (E&S)",
-  "url": "https://www.jobs.ac.uk/job/DTY177/associate-lecturer-lecturer-eands"
+  "url": "https://www.jobs.ac.uk/job/DTY177/associate-lecturer-lecturer-eands",
+  "why_not": "Two-year contract at 0.3 FTE in Exeter"
  },
  "jobs.ac.uk:DTY188": {
   "listed": "2026-12-25",
@@ -7052,9 +7085,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Assistant Professor (three positions)",
-  "url": "https://www.jobs.ac.uk/job/DTY346/assistant-professor-three-positions"
+  "url": "https://www.jobs.ac.uk/job/DTY346/assistant-professor-three-positions",
+  "why_not": "Research-led bioengineering post requiring an independent research programme"
  },
  "jobs.ac.uk:DTY370": {
   "listed": "2026-12-25",
@@ -7077,9 +7111,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Pro-Vice-Chancellor and Head of College",
-  "url": "https://www.jobs.ac.uk/job/DTY386/pro-vice-chancellor-and-head-of-college"
+  "url": "https://www.jobs.ac.uk/job/DTY386/pro-vice-chancellor-and-head-of-college",
+  "why_not": "Executive head of an arts and humanities college in Cardiff"
  },
  "jobs.ac.uk:DTY396": {
   "listed": "2026-12-25",
@@ -7094,9 +7129,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Clinical Professor in Medical Education (Deputy Head of School: Education and Student Experience)",
-  "url": "https://www.jobs.ac.uk/job/DTY398/clinical-professor-in-medical-education-deputy-head-of-school-education-and-student-experience"
+  "url": "https://www.jobs.ac.uk/job/DTY398/clinical-professor-in-medical-education-deputy-head-of-school-education-and-student-experience",
+  "why_not": "Clinical post in Cardiff requiring medical registration"
  },
  "jobs.ac.uk:DTY435": {
   "listed": "2026-12-25",
@@ -7143,9 +7179,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Lecturer in Veterinary & Animal Sciences (Learning, Teaching & Scholarship Track)",
-  "url": "https://www.jobs.ac.uk/job/DTY627/lecturer-in-veterinary-and-animal-sciences-learning-teaching-and-scholarship-track"
+  "url": "https://www.jobs.ac.uk/job/DTY627/lecturer-in-veterinary-and-animal-sciences-learning-teaching-and-scholarship-track",
+  "why_not": "Lecturer-grade veterinary science post in Glasgow"
  },
  "jobs.ac.uk:DTY639": {
   "listed": "2026-12-25",
@@ -7272,9 +7309,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Evidence Delivery Lead",
-  "url": "https://www.jobs.ac.uk/job/DTY866/evidence-delivery-lead"
+  "url": "https://www.jobs.ac.uk/job/DTY866/evidence-delivery-lead",
+  "why_not": "Antimicrobial resistance specialist post in Addlestone, Surrey"
  },
  "jobs.ac.uk:DTY871": {
   "listed": "2026-12-25",
@@ -7521,9 +7559,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Senior Academic Developer (Inclusive and Digital Education)",
-  "url": "https://www.jobs.ac.uk/job/DTZ129/senior-academic-developer-inclusive-and-digital-education"
+  "url": "https://www.jobs.ac.uk/job/DTZ129/senior-academic-developer-inclusive-and-digital-education",
+  "why_not": "Two-year contract"
  },
  "jobs.ac.uk:DTZ130": {
   "listed": "2026-12-25",
@@ -7642,9 +7681,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Dean, Academy of Life and Natural Sciences",
-  "url": "https://www.jobs.ac.uk/job/DTZ264/dean-academy-of-life-and-natural-sciences"
+  "url": "https://www.jobs.ac.uk/job/DTZ264/dean-academy-of-life-and-natural-sciences",
+  "why_not": "Based in Suzhou, China"
  },
  "jobs.ac.uk:DTZ377": {
   "listed": "2026-12-25",
@@ -8099,9 +8139,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Senior Academic Developer (Evaluation and Scholarship)",
-  "url": "https://www.jobs.ac.uk/job/DTZ893/senior-academic-developer-evaluation-and-scholarship"
+  "url": "https://www.jobs.ac.uk/job/DTZ893/senior-academic-developer-evaluation-and-scholarship",
+  "why_not": "Two-year contract with pay below £60,000"
  },
  "jobs.ac.uk:DTZ904": {
   "listed": "2026-12-25",
@@ -8124,9 +8165,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Dean for Education",
-  "url": "https://www.jobs.ac.uk/job/DTZ911/associate-dean-for-education"
+  "url": "https://www.jobs.ac.uk/job/DTZ911/associate-dean-for-education",
+  "why_not": "Film and creative technology post based in China"
  },
  "jobs.ac.uk:DTZ921": {
   "listed": "2026-12-25",
@@ -8165,9 +8207,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Chief Academic Officer & Pro Vice-Chancellor Education",
-  "url": "https://www.jobs.ac.uk/job/DTZ941/chief-academic-officer-and-pro-vice-chancellor-education"
+  "url": "https://www.jobs.ac.uk/job/DTZ941/chief-academic-officer-and-pro-vice-chancellor-education",
+  "why_not": "University executive post based in Cheltenham and Gloucester"
  },
  "jobs.ac.uk:DTZ943": {
   "listed": "2026-12-25",
@@ -8546,9 +8589,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Head of School",
-  "url": "https://www.jobs.ac.uk/job/DUA427/head-of-school"
+  "url": "https://www.jobs.ac.uk/job/DUA427/head-of-school",
+  "why_not": "Edinburgh post leading a research-intensive school of 600 staff"
  },
  "jobs.ac.uk:DUA433": {
   "listed": "2026-12-25",
@@ -8731,9 +8775,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Non-Clinical Lecturer in Gene Therapy",
-  "url": "https://www.jobs.ac.uk/job/DUA743/non-clinical-lecturer-in-gene-therapy"
+  "url": "https://www.jobs.ac.uk/job/DUA743/non-clinical-lecturer-in-gene-therapy",
+  "why_not": "Half-time maternity cover managing a gene therapy research group"
  },
  "jobs.ac.uk:DUA750": {
   "listed": "2026-12-25",
@@ -8756,9 +8801,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Lecturer in Biomedical Sciences",
-  "url": "https://www.jobs.ac.uk/job/DUA755/lecturer-in-biomedical-sciences"
+  "url": "https://www.jobs.ac.uk/job/DUA755/lecturer-in-biomedical-sciences",
+  "why_not": "Lecturer-grade biomedical sciences post paying up to £49,799"
  },
  "jobs.ac.uk:DUA781": {
   "listed": "2026-12-25",
@@ -9149,9 +9195,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Senior Academic Development Adviser (Assessment and AI)",
-  "url": "https://www.jobs.ac.uk/job/DUB286/senior-academic-development-adviser-assessment-and-ai"
+  "url": "https://www.jobs.ac.uk/job/DUB286/senior-academic-development-adviser-assessment-and-ai",
+  "why_not": "Nine-month, part-time contract in Aberdeen"
  },
  "jobs.ac.uk:DUB289": {
   "listed": "2026-12-25",
@@ -9346,13 +9393,15 @@
   "url": "https://www.jobs.ac.uk/job/DUB464/research-assistant-research-associate-fixed-term"
  },
  "jobs.ac.uk:DUB469": {
+  "judged": "2026-12-25",
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Assistant/Associate Professor in Synthetic Biology/Engineering Biology",
   "tries": 1,
-  "url": "https://www.jobs.ac.uk/job/DUB469/assistant-associate-professor-in-synthetic-biology-engineering-biology"
+  "url": "https://www.jobs.ac.uk/job/DUB469/assistant-associate-professor-in-synthetic-biology-engineering-biology",
+  "why_not": "Research-led synthetic biology post based in Cambridge"
  },
  "jobs.ac.uk:DUB475": {
   "listed": "2026-12-25",
@@ -9431,9 +9480,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Lecturer in Biostats",
-  "url": "https://www.jobs.ac.uk/job/DUB536/lecturer-in-biostats"
+  "url": "https://www.jobs.ac.uk/job/DUB536/lecturer-in-biostats",
+  "why_not": "Lecturer-grade clinical trials statistics post in Newcastle"
  },
  "jobs.ac.uk:DUB545": {
   "listed": "2026-12-25",
@@ -9448,9 +9498,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Senior Lecturer in Education",
-  "url": "https://www.jobs.ac.uk/job/DUB546/senior-lecturer-in-education"
+  "url": "https://www.jobs.ac.uk/job/DUB546/senior-lecturer-in-education",
+  "why_not": "Fixed-term postgraduate medical education post, contract length not stated"
  },
  "jobs.ac.uk:DUB552": {
   "listed": "2026-12-25",
@@ -9585,9 +9636,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Associate Professor / Assistant Professor (Teaching and Learning) in Pharmacology",
-  "url": "https://www.jobs.ac.uk/job/DUB638/associate-professor-assistant-professor-teaching-and-learning-in-pharmacology"
+  "url": "https://www.jobs.ac.uk/job/DUB638/associate-professor-assistant-professor-teaching-and-learning-in-pharmacology",
+  "why_not": "Pharmacology teaching post based in Ningbo, China"
  },
  "jobs.ac.uk:DUB649": {
   "listed": "2026-12-25",
@@ -9602,9 +9654,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "FMHS Senior Lecturer & Programme Lead for Medical Education Pathways",
-  "url": "https://www.jobs.ac.uk/job/DUB650/fmhs-senior-lecturer-and-programme-lead-for-medical-education-pathways"
+  "url": "https://www.jobs.ac.uk/job/DUB650/fmhs-senior-lecturer-and-programme-lead-for-medical-education-pathways",
+  "why_not": "Medical education post in Buckingham, £46,484 for 0.8 FTE"
  },
  "jobs.ac.uk:DUB651": {
   "listed": "2026-12-25",
@@ -9627,9 +9680,10 @@
   "listed": "2026-12-25",
   "seen": "2026-12-25",
   "source": "jobs.ac.uk",
-  "state": "to read",
+  "state": "no",
   "title": "Assistant / Associate Professor in Bioinformatics (x2 posts)",
-  "url": "https://www.jobs.ac.uk/job/DUB656/assistant-associate-professor-in-bioinformatics-x2-posts"
+  "url": "https://www.jobs.ac.uk/job/DUB656/assistant-associate-professor-in-bioinformatics-x2-posts",
+  "why_not": "Research-led bioinformatics posts based in Ningbo, China"
  },
  "jobs.ac.uk:DUB674": {
   "listed": "2026-12-25",
