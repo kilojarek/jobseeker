@@ -42,11 +42,11 @@ def esc(text) -> str:
 
 
 def is_open(ad: dict) -> bool:
-    """Open until the closing date. With no date, open while the site still lists it."""
+    """Open until the closing date. With no date, open while the site still lists it (runs are two weeks apart)."""
     today = now().date()
     if ad["closes"]:
         return ad["closes"] >= today.isoformat()
-    return ad["listed"] >= (today - dt.timedelta(days=5)).isoformat()
+    return ad["listed"] >= (today - dt.timedelta(days=17)).isoformat()
 
 
 def pick(store: Store, state: str, tab: str) -> list[dict]:

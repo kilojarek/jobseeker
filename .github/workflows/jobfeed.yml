@@ -2,16 +2,11 @@ name: Job feed
 
 on:
   schedule:
-    - cron: "23 5 * * *"   # collect every day; judge on Mondays and Thursdays
-  push:                  # a change to the tool collects, but does not judge
+    - cron: "23 5 1,15 * *"   # the 1st and 15th of each month
+  push:                     # also after a change to the tool
     branches: [main]
     paths: ["config.toml", "run.py", "jobfeed/**", ".github/workflows/jobfeed.yml"]
   workflow_dispatch:
-    inputs:
-      judge:
-        description: Judge new adverts now
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -24,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     outputs:
       pages: ${{ steps.pages.outputs.on }}
     steps:
@@ -33,17 +28,7 @@ jobs:
       - name: Collect new adverts
         run: python3 run.py collect
 
-      - name: Is it a judging day?
-        id: day
-        run: |
-          if [ "${{ github.event_name }}" = schedule ]; then
-            case "$(date -u +%u)" in 1|4) echo "judge=true" ;; *) echo "judge=false" ;; esac
-          else
-            echo "judge=${{ inputs.judge }}"
-          fi >> "$GITHUB_OUTPUT"
-
       - name: Judge them
-        if: steps.day.outputs.judge == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           JOB_CRITERIA: ${{ secrets.JOB_CRITERIA }}

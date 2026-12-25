@@ -6,7 +6,7 @@ description = "Selected jobs in the UK and Poland, checked against a set of crit
 
 [limits]
 seconds_between_requests = 3
-read_per_run = 60        # adverts read in full in one judging run; the rest wait for the next run
+read_per_run = 250       # adverts read in full in one run; the rest wait for the next run
 days_to_keep_ids = 400   # how long a seen advert is remembered
 
 # Adverts whose title matches this are never looked at.

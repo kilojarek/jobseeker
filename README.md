@@ -2,9 +2,13 @@
 
 Collects job adverts from a few UK and Polish sites, has Claude judge them against private criteria, and publishes the matches as a page with a UK tab, a Poland tab and an RSS feed for each.
 
-- **Every day** GitHub Actions collects new adverts (`run.py collect`).
-- **Mondays and Thursdays** Claude judges them (`run.py judge`).
-- The page shows a warning when a site can't be read or judging fails.
+On the 1st and 15th of each month, GitHub Actions:
+
+1. collects new adverts (`run.py collect`),
+2. has Claude judge them (`run.py judge`),
+3. rebuilds the page (`run.py build`).
+
+The page shows a warning when a site can't be read or judging fails.
 
 It reads sites politely: honest client name, robots.txt, a pause between requests, and no way around a refusal. Advert texts are not stored here.
 
