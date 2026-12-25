@@ -19,6 +19,16 @@
   "last_ok": "2026-12-25",
   "ok": true
  },
+ "University of Warsaw": {
+  "last_ok": "2026-12-25",
+  "ok": true
+ },
+ "jobRxiv": {
+  "last_ok": null,
+  "ok": false,
+  "problem": "answered 403",
+  "since": "2026-12-25"
+ },
  "jobs.ac.uk": {
   "last_ok": "2026-12-25",
   "ok": true
