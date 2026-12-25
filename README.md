@@ -14,7 +14,7 @@ It reads sites politely: honest client name, robots.txt, a pause between request
 
 ## Settings
 
-- Sites, searches and limits: [config.toml](config.toml).
+- Sites, searches and limits: [config.toml](config.toml). Adverts in PDF need the `pdftotext` program, which the workflow installs.
 - Two repository secrets, under Settings → Secrets and variables → Actions:
   - `CLAUDE_CODE_OAUTH_TOKEN`: from running `claude setup-token`; lasts a year.
   - `JOB_CRITERIA`: the private criteria, as plain text.

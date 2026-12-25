@@ -195,6 +195,10 @@ def _judge(config: dict, store: Store, reader: Reader, ask, criteria: str) -> No
             continue
         if expired(text):
             ad.update(state="no", why_not="The closing date has passed.")
+        elif len(text) < 300:   # the page opened without its advert, so never judge it on nothing
+            ad["tries"] = ad.get("tries", 0) + 1
+            if ad["tries"] >= 3:
+                ad["state"] = "unreadable"
         else:
             ready.append((ad, text[:12_000]))
     for start in range(0, len(ready), 6):

@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install the PDF reader
+        run: sudo apt-get update -qq && sudo apt-get install -qq --yes poppler-utils || echo "The PDF reader did not install"
+
       - name: Collect new adverts
         run: python3 run.py collect
 

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import html
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 USER_AGENT = "jobfeed/1.0 (personal job search; reads robots.txt)"
@@ -52,7 +54,10 @@ class Reader:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
         time.sleep(self.pause)
         with urllib.request.urlopen(request, timeout=40) as r:
-            return r.read(5_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+            data = r.read(20_000_000)
+            if data.startswith(b"%PDF"):
+                return f"<pre>{html.escape(pdf_text(data))}</pre>"
+            return data.decode(r.headers.get_content_charset() or "utf-8", "replace")
 
     def _check_robots(self, url: str) -> None:
         parts = urllib.parse.urlsplit(url)
@@ -97,17 +102,36 @@ def links(page: str, base: str) -> list[tuple[str, str]]:
     return found
 
 
+def feed_links(page: str) -> list[tuple[str, str]]:
+    """Return (address, title) for every item of an RSS feed."""
+    try:
+        items = ET.fromstring(page.strip()).iter("item")
+    except ET.ParseError:
+        raise Refused("the feed could not be read") from None
+    return [(i.findtext("link", "").strip(), " ".join(html.unescape(i.findtext("title", "")).split())) for i in items]
+
+
+def pdf_text(data: bytes) -> str:
+    """Read a PDF with the pdftotext program."""
+    try:
+        run = subprocess.run(["pdftotext", "-", "-"], input=data, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise Refused(f"pdftotext did not run ({type(e).__name__})") from None
+    return run.stdout.decode("utf-8", "replace")
+
+
 class _Text(HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "nav", "footer"}
+    NEVER_TEXT = {"script", "style", "noscript", "svg"}
     BLOCK = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "table", "dt", "dd"}
 
-    def __init__(self) -> None:
+    def __init__(self, skip: set[str]) -> None:
         super().__init__(convert_charrefs=True)
+        self.skip = skip
         self.out: list[str] = []
         self.skipping: list[str] = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in self.SKIP:
+        if tag in self.skip:
             self.skipping.append(tag)
         elif tag in self.BLOCK:
             self.out.append("\n")
@@ -124,9 +148,16 @@ class _Text(HTMLParser):
             self.out.append(data)
 
 
-def page_text(page: str) -> str:
-    parser = _Text()
+def _text(page: str, skip: set[str]) -> str:
+    parser = _Text(skip)
     parser.feed(page)
     parser.close()
     lines = (" ".join(line.split()) for line in "".join(parser.out).splitlines())
     return "\n".join(line for line in lines if line)
+
+
+def page_text(page: str) -> str:
+    """The visible text without menus. If a broken menu tag swallows almost everything, the menus stay in."""
+    text = _text(page, _Text.NEVER_TEXT | {"nav", "footer"})
+    everything = _text(page, _Text.NEVER_TEXT)
+    return everything if len(text) < 300 and len(everything) > 1000 else text

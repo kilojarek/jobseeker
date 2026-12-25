@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import os
 import tempfile
 import tomllib
@@ -29,7 +30,7 @@ class FakeReader:
                 if isinstance(page, Exception):
                     raise page
                 return page
-        return "<p>Nothing</p>"
+        return "<p>Nothing to see here.</p>" * 20
 
 
 def answer(number, **changes):
@@ -67,6 +68,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(page_text(page), "One\nTwo\nDean")
         self.assertEqual(links(page, "https://www.jobs.ac.uk/s"), [("https://www.jobs.ac.uk/job/ABC123/x", "Dean")])
 
+    def test_unclosed_menu_does_not_hide_the_advert(self):
+        self.assertIn("Teaching post", page_text("<nav>Menu<p>" + "Teaching post. " * 100 + "</p>"))
+        self.assertNotIn("Menu", page_text("<nav>Menu</nav><p>" + "Teaching post. " * 50 + "</p>"))
+
     def test_collecting(self):
         reader = FakeReader({
             "jobs.ac.uk": '<a href="/job/ABC123/x">Associate Dean</a><a href="/job/ABC124/y">PhD Studentship</a>',
@@ -84,6 +89,36 @@ class Tests(unittest.TestCase):
         self.store.ads["jobs.ac.uk:ABC123"]["state"] = "no"
         collect(CONFIG, self.store, reader)
         self.assertEqual(self.store.ads["jobs.ac.uk:ABC123"]["state"], "no")
+
+    def test_job_feed_and_warsaw_list(self):
+        def offer(number, ends, status="1"):
+            return {"Id": number, "Metadata": {"JobOfferAnnouncement": {
+                "Identyfikator": f"{number}/26", "DataPoczatku": "2020-01-01T00:00:00+02:00", "DataKonca": ends, "StatusId": status}}}
+        item = "<item><title>{}</title><link>{}</link></item>"
+        reader = FakeReader({
+            "united-kingdom/feed/?paged=1": "<rss><channel>" + item.format("Lecturer &amp;amp; Lead", "https://jobrxiv.org/job/lecturer-1/")
+                                            + item.format("Analyst", "https://jobrxiv.org/?post_type=job_listing&amp;p=77") + "</channel></rss>",
+            "united-kingdom/feed/?paged=2": Refused("answered 404"),
+            "poland/feed": "<rss><channel></channel></rss>",
+            "uw.edu.pl": json.dumps([offer(5, LATER + "T23:59:59+01:00"), offer(6, "2020-02-01T23:59:59+01:00"),
+                                     offer(7, None), offer(8, LATER, "-1")]),
+        })
+        collect(CONFIG, self.store, reader)
+        found = {k: (a["url"], a["title"]) for k, a in self.store.ads.items()}
+        self.assertEqual(found, {
+            "jobRxiv:lecturer-1": ("https://jobrxiv.org/job/lecturer-1/", "Lecturer & Lead"),
+            "jobRxiv:77": ("https://jobrxiv.org/?post_type=job_listing&p=77", "Analyst"),
+            "University of Warsaw:5": ("https://konkursydlanauczycieli.uw.edu.pl/api/document/5/datafile/pdf",
+                                       "University of Warsaw competition 5/26")})
+        self.assertTrue(self.store.status["jobRxiv"]["ok"] and self.store.status["University of Warsaw"]["ok"])
+        collect(CONFIG, self.store, FakeReader({"uw.edu.pl": "[{}]", "jobrxiv.org": "<html>"}))
+        self.assertFalse(self.store.status["jobRxiv"]["ok"] or self.store.status["University of Warsaw"]["ok"])
+
+    def test_missing_advert_text_is_not_judged(self):
+        self.store.ads = {"a": ad("a")}
+        for state in ("to read", "to read", "unreadable"):
+            self.judge([answer(0)], {"/a": "<p>Menu</p>"})
+            self.assertEqual(self.store.ads["a"]["state"], state)
 
     def test_judging(self):
         self.store.ads = {"a": ad("a"), "b": ad("b"), "c": ad("c"), "d": ad("d", "new"), "e": ad("e", "new"), "f": ad("f")}

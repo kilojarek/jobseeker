@@ -2,20 +2,46 @@
 
 from __future__ import annotations
 
+import json
 import re
 import urllib.parse
 
 from .store import Store, now
-from .web import Reader, Refused, links, page_text
+from .web import Reader, Refused, feed_links, links, page_text
 
 
 def list_pages(source: dict):
     """Yield groups of page addresses. Within a group, reading stops at the first page with nothing new to it."""
     for page in source["pages"]:
-        yield [page["url"].format(page=i, start=1 + 25 * i) for i in range(page["max"])]
+        yield [page["url"].format(page=i, start_page=1 + i, start=1 + 25 * i) for i in range(page["max"])]
     for keyword in source.get("keywords", []):
         quoted = urllib.parse.quote_plus(keyword)
         yield [source["search_url"].format(keyword=quoted, page=i, start=1 + 25 * i) for i in range(source["search_max"])]
+
+
+def warsaw_links(page: str, base: str) -> list[tuple[str, str]]:
+    """The University of Warsaw lists every competition since 2019 as data; keep those open today."""
+    today = now().date().isoformat()
+    found = []
+    try:
+        for record in json.loads(page):
+            offer = record["Metadata"]["JobOfferAnnouncement"]
+            starts, ends = (offer["DataPoczatku"] or "")[:10], (offer["DataKonca"] or "")[:10]
+            if starts <= today <= ends and str(offer["StatusId"]) != "-1":
+                address = urllib.parse.urljoin(base, f"/api/document/{record['Id']}/datafile/pdf")
+                found.append((address, f"University of Warsaw competition {offer['Identyfikator']}"))
+    except (ValueError, KeyError, TypeError):
+        raise Refused("the list has a new layout") from None
+    return found
+
+
+def read_list(source: dict, page: str, url: str) -> list[tuple[str, str]]:
+    kind = source.get("format", "links")
+    if kind == "rss":
+        return feed_links(page)
+    if kind == "warsaw":
+        return warsaw_links(page, url)
+    return links(page, url)
 
 
 def read_source(source: dict, reader: Reader) -> dict[str, tuple[str, str]]:
@@ -26,13 +52,18 @@ def read_source(source: dict, reader: Reader) -> dict[str, tuple[str, str]]:
     for group in list_pages(source):
         in_group: set[str] = set()
         for i, url in enumerate(dict.fromkeys(group)):
-            page = reader.get(url)
+            try:
+                page = reader.get(url)
+            except Refused as e:
+                if i and "404" in str(e):   # past the last page
+                    break
+                raise
             first_text = first_text or page_text(page)
             here = {}
-            for link, title in links(page, url):
+            for link, title in read_list(source, page, url):
                 match = pattern.search(link)
                 if match:
-                    here.setdefault(f"{source['name']}:{match.group(1)}", (link, title[:200]))
+                    here.setdefault(f"{source['name']}:{match.group(match.lastindex)}", (link, title[:200]))
             if not set(here) - in_group:
                 break
             in_group |= set(here)

@@ -14,7 +14,7 @@ days_to_keep_ids = 400   # how long a seen advert is remembered
 title = '\b(ph\.?d|m\.?phil|studentships?|doctoral (student|candidate|researcher)|post-?\s?doc\w*|postdoctoral|research (assistant|associate)|technicians?|apprentice\w*|internships?|nurse|doktorant\w*|stypendyst\w*)\b'
 
 # Each source: the pages to read, and a pattern for the address of an advert.
-# {page} counts 0, 1, 2...; {start} counts 1, 26, 51...
+# {page} counts 0, 1, 2...; {start_page} counts 1, 2, 3...; {start} counts 1, 26, 51...
 # On jobs.ac.uk, sortOrder=1 puts the newest first.
 [[sources]]
 name = "jobs.ac.uk"
@@ -62,6 +62,25 @@ link = 'taso\.org\.uk/vacancy/([^/?]+)'
 country = "UK"
 may_be_empty = "Careers and opportunities"   # no vacancies is normal if the page still says this
 pages = [{ url = "https://taso.org.uk/careers-and-opportunities/", max = 1 }]
+
+# The feeds list real jobs in the region; the site's own pages start with paid adverts from everywhere.
+[[sources]]
+name = "jobRxiv"
+format = "rss"
+link = 'jobrxiv\.org/(?:job/([^/?]+)|\?.*\bp=(\d+))'
+country = "UK or PL"
+pages = [
+  { url = "https://jobrxiv.org/job-region/united-kingdom/feed/?paged={start_page}", max = 5 },
+  { url = "https://jobrxiv.org/job-region/poland/feed/?paged={start_page}", max = 2 },
+]
+
+[[sources]]
+name = "University of Warsaw"
+format = "warsaw"
+link = 'uw\.edu\.pl/api/document/(\d+)/'
+country = "PL"
+generic_titles = true   # the list holds codes, not titles; the adverts are PDFs
+pages = [{ url = "https://konkursydlanauczycieli.uw.edu.pl/api/document/infotype/job_offer_announcement", max = 1 }]
 
 [judge]
 title_model = "sonnet"
