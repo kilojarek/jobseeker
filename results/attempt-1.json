@@ -1,0 +1,331 @@
+[
+ {
+  "site": "jobs.ac.uk biology",
+  "url": "https://www.jobs.ac.uk/search/?academicDisciplineFacet%5B0%5D=biological-sciences&sortOrder=2",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 14906,
+  "adverts": 25,
+  "examples": [
+   [
+    "https://www.jobs.ac.uk/job/DTU755/tenure-track-assistant-professor-in-chemistry",
+    "Tenure-Track Assistant Professor in Chemistry"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTU736/senior-laboratory-research-scientist-crystallography-drug-discovery",
+    "Senior Laboratory Research Scientist (Crystallography/Drug Discovery)"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTZ061/research-fellow",
+    "Research Fellow"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTU064/senior-postdoctoral-research-scientist",
+    "(Senior) Postdoctoral Research Scientist"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTZ524/research-assistant-bioprinting-new-alternative-models",
+    "Research Assistant - Bioprinting New Alternative Models"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 10897,
+  "result": "readable"
+ },
+ {
+  "site": "jobs.ac.uk keywords",
+  "url": "https://www.jobs.ac.uk/search/?keywords=%22teaching+and+learning%22&sortOrder=0",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 14621,
+  "adverts": 25,
+  "examples": [
+   [
+    "https://www.jobs.ac.uk/job/DUA405/teacher-of-supporting-teaching-and-learning",
+    "Teacher of Supporting Teaching and Learning"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTV690/associate-dean-academic-and-teaching-and-learning",
+    "Associate Dean - Academic and Teaching and Learning"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTW116/senior-lecturer-teaching-and-learning-in-occupational-therapy",
+    "Senior Lecturer (Teaching and Learning) in Occupational Therapy"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DUB638/associate-professor-assistant-professor-teaching-and-learning-in-pharmacology",
+    "Associate Professor / Assistant Professor (Teaching and Learning) in Pharmacology"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTY703/digital-education-support-assistant",
+    "Digital Education Support Assistant"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 9830,
+  "result": "readable"
+ },
+ {
+  "site": "jobs.ac.uk page 2",
+  "url": "https://www.jobs.ac.uk/search/?keywords=%22teaching+and+learning%22&startIndex=26&sortOrder=0",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 14458,
+  "adverts": 25,
+  "examples": [
+   [
+    "https://www.jobs.ac.uk/job/DTH184/english-language-teaching-mphil-phd",
+    "English Language Teaching MPhil/PhD"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTN358/clinical-skills-and-simulation-lecturer",
+    "Clinical Skills and Simulation Lecturer"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTY201/education-assistant",
+    "Education Assistant"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTX394/lecturer-in-law-teaching-and-scholarship-grade-7",
+    "Lecturer in Law (Teaching & Scholarship) Grade 7"
+   ],
+   [
+    "https://www.jobs.ac.uk/job/DTG640/education-and-psychology-mphil-phd",
+    "Education and Psychology MPhil/PhD"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 5878,
+  "result": "readable"
+ },
+ {
+  "site": "Polish ministry",
+  "url": "https://bazaogloszen.nauka.gov.pl/?search_field_of_science=52&search_per_page=50",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 4815,
+  "adverts": 7,
+  "examples": [
+   [
+    "https://bazaogloszen.nauka.gov.pl/oferta/adiunkt-lub-adiunktka-1622/",
+    "Adiunkt lub adiunktka"
+   ],
+   [
+    "https://bazaogloszen.nauka.gov.pl/wyniki-wyszukiwania/?search_group_of_science=190",
+    "stanowisko dydaktyczne"
+   ],
+   [
+    "https://bazaogloszen.nauka.gov.pl/oferta/adiunkt-lub-adiunktka-1621/",
+    "Adiunkt lub adiunktka"
+   ],
+   [
+    "https://bazaogloszen.nauka.gov.pl/wyniki-wyszukiwania/?search_group_of_science=189",
+    "stanowisko badawczo-dydaktyczne"
+   ],
+   [
+    "https://bazaogloszen.nauka.gov.pl/oferta/adiunkt-lub-adiunktka-1625/",
+    "Adiunkt lub adiunktka"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 8132,
+  "result": "readable"
+ },
+ {
+  "site": "IBE Warsaw",
+  "url": "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 1516,
+  "adverts": 7,
+  "examples": [
+   [
+    "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe/3169-glowny-specjalista-glowna-specjalistka-ds-wspolpracy-z-interesariuszami-nr-ref-zbieprzedmiotyscisle1412026bip2",
+    "Główny specjalista/ Główna specjalistka ds. współpracy z interesariuszami (Nr ref.: ZBIE/PrzedmiotyŚ"
+   ],
+   [
+    "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe/3168-glowny-specjalista-glowna-specjalistka-ds-bezpieczenstwa-informacji-nr-ref-zowsibepib2742026bip",
+    "Główny specjalista/ Główna specjalistka ds. bezpieczeństwa informacji, Nr ref.: ZOWS/IBEPIB/274/2026"
+   ],
+   [
+    "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe/3167-glowny-ekspert-glowna-ekspertka-ds-badan-i-analiz-nr-ref-zbieibe2732026bip",
+    "Główny ekspert/ Główna ekspertka ds. badań i analiz (Nr ref.: ZBIE/IBE/273/2026/BIP)"
+   ],
+   [
+    "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe/3166-informatyk-informatyczka-zowsibepib2692026bip",
+    "Informatyk/ Informatyczka, ZOWS/IBEPIB/269/2026/BIP"
+   ],
+   [
+    "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe/3152-ekspert-kluczowy-ekspertka-kluczowa-ds-metodologii-badan-i-analiz-ilosciowych-nr-ref-zbieprzyjaznaszkola2622026bip",
+    "Ekspert kluczowy/ Ekspertka kluczowa ds. metodologii badań i analiz ilościowych (Nr ref.: ZBIE/Przyj"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 6689,
+  "result": "readable"
+ },
+ {
+  "site": "University of Warsaw",
+  "url": "https://konkursydlanauczycieli.uw.edu.pl/podglad2/open/",
+  "robots": "no robots file",
+  "status": 200,
+  "note": "",
+  "method": "Chrome",
+  "text_length": 13180,
+  "adverts": 0,
+  "examples": [],
+  "result": "opened, but no adverts recognised"
+ },
+ {
+  "site": "Euraxess",
+  "url": "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A749&f%5B1%5D=job_country%3A771",
+  "robots": "allowed",
+  "status": 403,
+  "note": "",
+  "method": "plain",
+  "text_length": 2705,
+  "result": "refused or no answer"
+ },
+ {
+  "site": "jobRxiv UK",
+  "url": "https://jobrxiv.org/job-region/united-kingdom/",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 12040,
+  "adverts": 25,
+  "examples": [
+   [
+    "https://jobrxiv.org/job/tenure-track-research-positions-in-complex-networks-and-brain-dynamics-2/",
+    "Tenure Track Research Positions in Complex Networks and Brain Dynamics Full-time Institute of Comput"
+   ],
+   [
+    "https://jobrxiv.org/job/osnabruck-university-27778-fully-funded-phd-position-in-germany-soil-microbial-ecology-and-evolution/",
+    "Fully funded PhD position in Germany: soil microbial ecology and evolution Full-time Evolutionary Bi"
+   ],
+   [
+    "https://jobrxiv.org/job/lmu-klinikum-campus-groshadern-institut-fur-schlaganfall-und-demenzforschung-27778-postdoctoral-researcher-in-lipid-metabolism-and-brain-regeneration-m-f-d/",
+    "Postdoctoral Researcher in Lipid Metabolism and Brain Regeneration (m/f/d) Full-time biochemistry Ce"
+   ],
+   [
+    "https://jobrxiv.org/job/copenhagen-university-hospital-rigshospitalet-27778-postdoctoral-researcher-in-bioinformatics-the-y-chromosome-and-pirnas/",
+    "Postdoctoral Researcher in Bioinformatics – The Y chromosome and piRNAs Full-time andrology bioinfor"
+   ],
+   [
+    "https://jobrxiv.org/job/postdoctoral-fellow-or-research-scientist-in-department-of-theoretical-phycics-otf/",
+    "Postdoctoral Fellow OR Research Scientist in Department of Theoretical Phycics (OTF) Full-time Nucle"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 6352,
+  "result": "readable"
+ },
+ {
+  "site": "jobRxiv Poland",
+  "url": "https://jobrxiv.org/job-region/poland/",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 11304,
+  "adverts": 25,
+  "examples": [
+   [
+    "https://jobrxiv.org/job/tenure-track-research-positions-in-complex-networks-and-brain-dynamics-2/",
+    "Tenure Track Research Positions in Complex Networks and Brain Dynamics Full-time Institute of Comput"
+   ],
+   [
+    "https://jobrxiv.org/job/osnabruck-university-27778-fully-funded-phd-position-in-germany-soil-microbial-ecology-and-evolution/",
+    "Fully funded PhD position in Germany: soil microbial ecology and evolution Full-time Evolutionary Bi"
+   ],
+   [
+    "https://jobrxiv.org/job/lmu-klinikum-campus-groshadern-institut-fur-schlaganfall-und-demenzforschung-27778-postdoctoral-researcher-in-lipid-metabolism-and-brain-regeneration-m-f-d/",
+    "Postdoctoral Researcher in Lipid Metabolism and Brain Regeneration (m/f/d) Full-time biochemistry Ce"
+   ],
+   [
+    "https://jobrxiv.org/job/copenhagen-university-hospital-rigshospitalet-27778-postdoctoral-researcher-in-bioinformatics-the-y-chromosome-and-pirnas/",
+    "Postdoctoral Researcher in Bioinformatics – The Y chromosome and piRNAs Full-time andrology bioinfor"
+   ],
+   [
+    "https://jobrxiv.org/job/postdoctoral-fellow-or-research-scientist-in-department-of-theoretical-phycics-otf/",
+    "Postdoctoral Fellow OR Research Scientist in Department of Theoretical Phycics (OTF) Full-time Nucle"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 6352,
+  "result": "readable"
+ },
+ {
+  "site": "EvolDir",
+  "url": "https://www.evoldir.net/brian/Jobs.html",
+  "robots": "no robots file",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 14255,
+  "adverts": 202,
+  "examples": [
+   [
+    "https://www.evoldir.net/brian/evoldir/Jobs//mirco1.Remote_contract_work_for_ecologists_evolutionary_biologists_and_computational_biologists",
+    "mirco1.Remote_contract_work_for_ecologists_evolutionary_biologists_and_computational_biologists"
+   ],
+   [
+    "https://www.evoldir.net/brian/evoldir/Jobs//Natural_History_Museum_Vienna.ZoologyDepartment.Collection_Manager_Ichthyology_full-time",
+    "Natural_History_Museum_Vienna.ZoologyDepartment.Collection_Manager_Ichthyology_full-time"
+   ],
+   [
+    "https://www.evoldir.net/brian/evoldir/Jobs//Albury-Wodonga.NSW_AU_Associate_Professor_of_Applied_Molecular_Biology.repost",
+    "Albury-Wodonga.NSW_AU_Associate_Professor_of_Applied_Molecular_Biology.repost"
+   ],
+   [
+    "https://www.evoldir.net/brian/evoldir/Jobs//Remote.Contract_work_for_PhD_life_scientists_and_bioinformaticians",
+    "Remote.Contract_work_for_PhD_life_scientists_and_bioinformaticians"
+   ],
+   [
+    "https://www.evoldir.net/brian/evoldir/Jobs//Albury-Wodonga.NSW_AU_Associate_Professor_of_Applied_Molecular_Biology",
+    "Albury-Wodonga.NSW_AU_Associate_Professor_of_Applied_Molecular_Biology"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 2714,
+  "result": "readable"
+ },
+ {
+  "site": "TASO",
+  "url": "https://taso.org.uk/careers-and-opportunities/",
+  "robots": "allowed",
+  "status": 200,
+  "note": "",
+  "method": "plain",
+  "text_length": 2672,
+  "adverts": 3,
+  "examples": [
+   [
+    "https://taso.org.uk/about/careers-and-opportunities/",
+    "Careers and opportunities"
+   ],
+   [
+    "https://taso.org.uk/vacancy/work-with-taso-on-addressing-violence-against-women-and-girls/",
+    "UKRI policy fellow: Addressing violence against women and girls"
+   ],
+   [
+    "https://taso.org.uk/vacancy/ukri-policy-fellow-ai-in-higher-education/",
+    "UKRI policy fellow: AI in higher education"
+   ]
+  ],
+  "advert_status": 200,
+  "advert_text_length": 2672,
+  "result": "readable"
+ }
+]
