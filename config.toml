@@ -1,0 +1,68 @@
+# Where to look, and how much. Nothing here is private: the judging criteria are in a GitHub secret.
+
+[site]
+title = "Job feed"
+description = "Selected jobs in the UK and Poland, checked against a set of criteria."
+
+[limits]
+seconds_between_requests = 3
+read_per_run = 60        # adverts read in full in one judging run; the rest wait for the next run
+days_to_keep_ids = 400   # how long a seen advert is remembered
+
+# Adverts whose title matches this are never looked at.
+[skip]
+title = '\b(ph\.?d|m\.?phil|studentships?|doctoral (student|candidate|researcher)|post-?\s?doc\w*|postdoctoral|research (assistant|associate)|technicians?|apprentice\w*|internships?|nurse|doktorant\w*|stypendyst\w*)\b'
+
+# Each source: the pages to read, and a pattern for the address of an advert.
+# {page} counts 0, 1, 2...; {start} counts 1, 26, 51...
+# On jobs.ac.uk, sortOrder=1 puts the newest first.
+[[sources]]
+name = "jobs.ac.uk"
+link = '/job/([A-Z]{3}\d+)'
+country = "UK"
+pages = [
+  { url = "https://www.jobs.ac.uk/search/?academicDisciplineFacet%5B0%5D=biological-sciences&sortOrder=1&startIndex={start}", max = 25 },
+]
+search_url = "https://www.jobs.ac.uk/search/?keywords=%22{keyword}%22&sortOrder=1&startIndex={start}"
+search_max = 10
+keywords = [
+  "teaching and learning", "learning and teaching", "education evaluation", "head of evaluation",
+  "impact and evaluation", "access and participation", "student success", "student outcomes",
+  "institutional research", "learning analytics", "associate dean", "academic development",
+  "teaching and scholarship",
+]
+
+[[sources]]
+name = "Polish ministry database"
+link = 'bazaogloszen\.nauka\.gov\.pl/oferta/([^/?]+)'
+country = "PL"
+generic_titles = true   # titles say only "Adiunkt", so every advert is read
+pages = [
+  { url = "https://bazaogloszen.nauka.gov.pl/wyniki-wyszukiwania/?search_field_of_science=52&search_per_page=50", max = 1 },
+]
+search_url = "https://bazaogloszen.nauka.gov.pl/wyniki-wyszukiwania/?search_per_page=50&search_keywords={keyword}"
+search_max = 1
+keywords = ["bioinformatyka", "genetyka", "genomika", "biologia molekularna", "dydaktyka biologii", "ewaluacja", "analiza danych"]
+
+[[sources]]
+name = "IBE Warsaw"
+link = 'oferty-pracy-w-ibe/(\d+)-'
+country = "PL"
+pages = [{ url = "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe", max = 1 }]
+
+[[sources]]
+name = "EvolDir"
+link = 'evoldir/Jobs/+([^/]+)$'
+country = "UK or PL"
+pages = [{ url = "https://www.evoldir.net/brian/Jobs.html", max = 1 }]
+
+[[sources]]
+name = "TASO"
+link = 'taso\.org\.uk/vacancy/([^/?]+)'
+country = "UK"
+may_be_empty = "Careers and opportunities"   # no vacancies is normal if the page still says this
+pages = [{ url = "https://taso.org.uk/careers-and-opportunities/", max = 1 }]
+
+[judge]
+title_model = "sonnet"
+read_model = "opus"

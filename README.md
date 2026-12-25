@@ -1,0 +1,23 @@
+# Job feed
+
+Collects job adverts from a few UK and Polish sites, has Claude judge them against private criteria, and publishes the matches as a page with a UK tab, a Poland tab and an RSS feed for each.
+
+- **Every day** GitHub Actions collects new adverts (`run.py collect`).
+- **Mondays and Thursdays** Claude judges them (`run.py judge`).
+- The page shows a warning when a site can't be read or judging fails.
+
+It reads sites politely: honest client name, robots.txt, a pause between requests, and no way around a refusal. Advert texts are not stored here.
+
+## Settings
+
+- Sites, searches and limits: [config.toml](config.toml).
+- Two repository secrets, under Settings → Secrets and variables → Actions:
+  - `CLAUDE_CODE_OAUTH_TOKEN`: from running `claude setup-token`; lasts a year.
+  - `JOB_CRITERIA`: the private criteria, as plain text.
+- The page goes public once Settings → Pages → Source is set to "GitHub Actions".
+
+To run it now: Actions → Job feed → Run workflow.
+
+## Tests
+
+`python3 -m unittest`

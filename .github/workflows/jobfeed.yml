@@ -1,0 +1,89 @@
+name: Job feed
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # collect every day; judge on Mondays and Thursdays
+  push:                  # a change to the tool collects, but does not judge
+    branches: [main]
+    paths: ["config.toml", "run.py", "jobfeed/**", ".github/workflows/jobfeed.yml"]
+  workflow_dispatch:
+    inputs:
+      judge:
+        description: Judge new adverts now
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jobfeed
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect new adverts
+        run: python3 run.py collect
+
+      - name: Is it a judging day?
+        id: day
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then
+            case "$(date -u +%u)" in 1|4) echo "judge=true" ;; *) echo "judge=false" ;; esac
+          else
+            echo "judge=${{ inputs.judge }}"
+          fi >> "$GITHUB_OUTPUT"
+
+      - name: Judge them
+        if: steps.day.outputs.judge == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          JOB_CRITERIA: ${{ secrets.JOB_CRITERIA }}
+        run: |
+          npm install --global --silent @anthropic-ai/claude-code || echo "Claude Code did not install"
+          python3 run.py judge
+
+      - name: Save what was found
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Update $(date -u +%Y-%m-%d)"
+          git pull --quiet --rebase
+          git push --quiet
+
+      - name: Build the page
+        run: python3 run.py build
+
+      # The page is published only once GitHub Pages is switched on in the repository's settings.
+      - name: Is the public page switched on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then echo "on=true"; else echo "on=false"; fi >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.on == 'true'
+        with:
+          path: _site
+
+  publish:
+    needs: update
+    if: needs.update.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
