@@ -7,6 +7,12 @@
   "last_ok": "2026-12-25",
   "ok": true
  },
+ "Judging": {
+  "last_ok": null,
+  "ok": false,
+  "problem": "Claude could not sign in, so the token may have expired",
+  "since": "2026-12-25"
+ },
  "Polish ministry database": {
   "last_ok": "2026-12-25",
   "ok": true
