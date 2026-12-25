@@ -35,7 +35,7 @@ class FakeReader:
 def answer(number, **changes):
     return {"number": number, "verdict": "hit", "tabs": ["UK"], "title": "Head of Evaluation", "employer": "Uni",
             "place": "Leeds", "closes": LATER, "contract": "permanent", "contract_length": "", "pay": "£70,000",
-            "strength": 4, "appeal": "pay", "reason": "Leads evaluation across the university.", "near_miss": "", **changes}
+            "strength": 4, "appeal": "pay", "reason": "Leads evaluation across the university.", "near_miss": "", "why_not": "", **changes}
 
 
 def ad(key, state="to read", source="TASO"):
@@ -92,6 +92,22 @@ class Tests(unittest.TestCase):
         states = {k: a["state"] for k, a in self.store.ads.items()}
         self.assertEqual(states, {"a": "hit", "b": "near", "c": "no", "d": "no", "e": "no", "f": "repeat"})
         self.assertEqual((self.store.ads["a"]["number"], self.store.ads["b"]["number"]), (1, 2))
+
+    def test_rejections_carry_a_reason(self):
+        self.store.ads = {"a": ad("a"), "b": ad("b"), "c": ad("c"), "d": ad("d", "new"), "e": ad("e")}
+        self.judge([answer(0, verdict="no", why_not="Two-year contract"), answer(1, verdict="no", why_not="Too far for you"),
+                    answer(2, closes="2020-01-01")], {"/e": "<p>Ważne do: 18.01.2024</p>"})
+        self.assertEqual({k: a["why_not"] for k, a in self.store.ads.items()}, {
+            "a": "Two-year contract", "b": "Not a match.", "c": "The closing date has passed.",
+            "d": "Rejected on its title; the advert was not opened.", "e": "The closing date has passed."})
+        self.assertFalse(any("reason" in a for a in self.store.ads.values()))
+
+    def test_judging_again_keeps_the_number(self):
+        self.store.ads = {"a": ad("a"), "b": ad("b")}
+        self.judge([answer(0, verdict="near", near_miss="two-year contract"), answer(1, title="B")])
+        self.store.ads["a"]["state"] = "to read"
+        self.judge([answer(0)])
+        self.assertEqual((self.store.ads["a"]["state"], self.store.ads["a"]["number"]), ("hit", 1))
 
     def test_private_text_stays_private(self):
         self.store.ads = {"a": ad("a"), "b": ad("b")}
