@@ -1,0 +1,181 @@
+# Tests which job sites can be read automatically from GitHub.
+# Runs once when this file is saved, or by hand from the Actions tab.
+# Three separate machines try each site, because a site may refuse only some of them.
+name: Test job sites
+on:
+  push:
+    paths: [".github/workflows/test-sites.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: [1, 2, 3]
+    steps:
+      - name: Check the sites
+        run: |
+          cat > check_sites.py <<'PYTHON'
+          """Checks which job sites can be read automatically. Collects no personal data.
+
+          It uses an honest client name, obeys robots.txt, pauses between requests,
+          and never tries to get around a refusal.
+          """
+          import html, json, re, subprocess, sys, time
+          import urllib.error, urllib.parse, urllib.request
+
+          AGENT = "job-site-reading-test/1.0"
+          JOBS = "https://www.jobs.ac.uk/search/?"
+          # name, list page, pattern that an advert link should match
+          SITES = [
+              ("jobs.ac.uk biology", JOBS + "academicDisciplineFacet%5B0%5D=biological-sciences&sortOrder=2", r"/job/[A-Z]{3}\d+"),
+              ("jobs.ac.uk keywords", JOBS + "keywords=%22teaching+and+learning%22&sortOrder=0", r"/job/[A-Z]{3}\d+"),
+              ("jobs.ac.uk page 2", JOBS + "keywords=%22teaching+and+learning%22&startIndex=26&sortOrder=0", r"/job/[A-Z]{3}\d+"),
+              ("Polish ministry", "https://bazaogloszen.nauka.gov.pl/?search_field_of_science=52&search_per_page=50", r"nauka\.gov\.pl/.*\d{3,}"),
+              ("IBE Warsaw", "https://bip.ibe.edu.pl/index.php/praca-w-ibe/oferty-pracy-w-ibe", r"oferty-pracy-w-ibe/.+"),
+              ("University of Warsaw", "https://konkursydlanauczycieli.uw.edu.pl/podglad2/open/", r"podglad.*\d+|\.pdf"),
+              ("Euraxess", "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A749&f%5B1%5D=job_country%3A771", r"/jobs/\d+"),
+              ("jobRxiv UK", "https://jobrxiv.org/job-region/united-kingdom/", r"jobrxiv\.org/job/[^/]+"),
+              ("jobRxiv Poland", "https://jobrxiv.org/job-region/poland/", r"jobrxiv\.org/job/[^/]+"),
+              ("EvolDir", "https://www.evoldir.net/brian/Jobs.html", r"evoldir\.net/.+"),
+              ("TASO", "https://taso.org.uk/careers-and-opportunities/", r"taso\.org\.uk/.*(career|job|vacanc|opportunit|fellow|officer|manager|lead)"),
+          ]
+          CHALLENGE = re.compile(r"just a moment|verify you are human|captcha-delivery|access denied|attention required|pardon our interruption|request unsuccessful", re.I)
+
+
+          def fetch(url):
+              """Return status (0 when there was no answer), body text and a note."""
+              time.sleep(3)
+              request = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "text/html,*/*"})
+              try:
+                  with urllib.request.urlopen(request, timeout=40) as r:
+                      return r.status, r.read(5_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace"), ""
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read(200_000).decode("utf-8", "replace"), "cf-mitigated" if e.headers.get("cf-mitigated") else ""
+              except Exception as e:
+                  return 0, "", f"{type(e).__name__}: {e}"[:150]
+
+
+          def allowed_by(robots, path):
+              """Apply the 'User-agent: *' rules, including * and $ wildcards."""
+              rules, agents, in_rules = [], [], False
+              for line in robots.splitlines():
+                  key, _, value = line.split("#")[0].partition(":")
+                  key, value = key.strip().lower(), value.strip()
+                  if key == "user-agent":
+                      if in_rules:
+                          agents, in_rules = [], False
+                      agents.append(value)
+                  elif key in ("allow", "disallow"):
+                      in_rules = True
+                      if "*" in agents and value:
+                          rules.append((len(value), key == "allow", value))
+              best = (0, True)
+              for length, allow, value in rules:
+                  pattern = re.escape(value).replace(r"\*", ".*")
+                  if pattern.endswith(r"\$"):
+                      pattern = pattern[:-2] + "$"
+                  if re.match(pattern, path):
+                      best = max(best, (length, allow))
+              return best[1]
+
+
+          robots_cache = {}
+
+
+          def robots_verdict(url):
+              parts = urllib.parse.urlsplit(url)
+              if parts.netloc not in robots_cache:
+                  robots_cache[parts.netloc] = fetch(f"{parts.scheme}://{parts.netloc}/robots.txt")
+              status, body, _ = robots_cache[parts.netloc]
+              if status == 200:
+                  path = parts.path + ("?" + parts.query if parts.query else "")
+                  return "allowed" if allowed_by(body, path) else "disallowed"
+              return "no robots file" if status in (404, 410) else f"robots file unreadable ({status})"
+
+
+          def adverts(page, base, pattern):
+              found = {}
+              for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", page, re.S | re.I):
+                  link = urllib.parse.urljoin(base, html.unescape(href)).split("#")[0]
+                  title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", label)).split())
+                  if title and link != base and re.search(pattern, link, re.I):
+                      found.setdefault(link, title[:100])
+              return found
+
+
+          def visible_length(page):
+              page = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S | re.I)
+              return len(" ".join(re.sub(r"<[^>]+>", " ", page).split()))
+
+
+          def render(url):
+              """Open the page in the runner's ordinary headless Chrome, for pages built by JavaScript."""
+              try:
+                  return subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--virtual-time-budget=15000", "--dump-dom", url],
+                                        capture_output=True, text=True, timeout=90).stdout
+              except Exception:
+                  return ""
+
+
+          def check(name, url, pattern):
+              row = {"site": name, "url": url, "robots": robots_verdict(url)}
+              if row["robots"] == "disallowed":
+                  return {**row, "result": "not tried: robots.txt says no"}
+              status, body, note = fetch(url)
+              row.update(status=status, note=note, method="plain", text_length=visible_length(body))
+              if status != 200 or (row["text_length"] < 3000 and CHALLENGE.search(body)):
+                  return {**row, "result": "refused or no answer"}
+              ads = adverts(body, url, pattern)
+              if not ads:
+                  body = render(url)
+                  ads = adverts(body, url, pattern)
+                  row.update(method="Chrome", text_length=visible_length(body))
+              row.update(adverts=len(ads), examples=list(ads.items())[:5])
+              if not ads:
+                  return {**row, "result": "opened, but no adverts recognised"}
+              first = next(iter(ads))
+              if robots_verdict(first) == "disallowed":
+                  return {**row, "result": "list readable, advert pages disallowed"}
+              status, body, _ = fetch(first)
+              row.update(advert_status=status, advert_text_length=visible_length(body))
+              return {**row, "result": "readable" if status == 200 else "list readable, advert page failed"}
+
+
+          if __name__ == "__main__":
+              rows = []
+              for site in SITES:
+                  try:
+                      rows.append(check(*site))
+                  except Exception as e:
+                      rows.append({"site": site[0], "result": f"test error: {type(e).__name__}: {e}"})
+                  print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
+              with open(sys.argv[1], "w", encoding="utf-8") as f:
+                  json.dump(rows, f, ensure_ascii=False, indent=1)
+          PYTHON
+          python3 check_sites.py "attempt-${{ matrix.attempt }}.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: attempt-${{ matrix.attempt }}
+          path: attempt-*.json
+  save:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: results
+          merge-multiple: true
+      - name: Save the results in this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Save site test results" || exit 0
+          git push
