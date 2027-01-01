@@ -120,6 +120,14 @@ class Tests(unittest.TestCase):
             self.judge([answer(0)], {"/a": "<p>Menu</p>"})
             self.assertEqual(self.store.ads["a"]["state"], state)
 
+    def test_a_missed_start_is_made_up(self):
+        for today, last, due in (("2027-01-01", "2026-12-25", True), ("2027-01-02", "2027-01-01", False),
+                                 ("2027-01-03", "2026-12-25", True), ("2027-01-15", "2027-01-03", True),
+                                 ("2027-01-17", "2027-01-15", False), ("2027-01-16", None, True)):
+            self.store.status = {"Judging": {"ok": bool(last), "last_ok": last}}
+            with mock.patch("jobfeed.store.now", return_value=dt.datetime.fromisoformat(today + "T05:30:00+00:00")):
+                self.assertEqual(self.store.run_is_due(), due, (today, last))
+
     def test_judging(self):
         self.store.ads = {"a": ad("a"), "b": ad("b"), "c": ad("c"), "d": ad("d", "new"), "e": ad("e", "new"), "f": ad("f")}
         self.judge([answer(0), answer(1, verdict="near", title="B", near_miss="two-year contract"),

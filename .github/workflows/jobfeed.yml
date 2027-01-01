@@ -2,8 +2,8 @@ name: Job feed
 
 on:
   schedule:
-    - cron: "23 5 1,15 * *"   # the 1st and 15th of each month
-  push:                     # also after a change to the tool
+    - cron: "23 5 1-3,15-17 * *"   # the 1st and 15th; the next two days only if GitHub missed a start
+  push:                          # also after a change to the tool
     branches: [main]
     paths: ["config.toml", "run.py", "jobfeed/**", ".github/workflows/jobfeed.yml"]
   workflow_dispatch:
@@ -17,7 +17,20 @@ concurrency:
   group: jobfeed
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: due
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then python3 run.py due; else echo "due=true"; fi >> "$GITHUB_OUTPUT"
+
   update:
+    needs: check
+    if: needs.check.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     outputs:

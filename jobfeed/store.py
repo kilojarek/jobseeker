@@ -41,6 +41,12 @@ class Store:
         self.status[name] = {"ok": False, "problem": problem, "since": since or now().date().isoformat(),
                              "last_ok": old.get("last_ok")}
 
+    def run_is_due(self) -> bool:
+        """Has nothing been judged since the latest 1st or 15th? GitHub can drop a scheduled start, so it tries on three days."""
+        today = now().date()
+        start = today.replace(day=15 if today.day >= 15 else 1)
+        return (self.status.get("Judging", {}).get("last_ok") or "") < start.isoformat()
+
     def forget_old(self, days: int) -> None:
         limit = (now() - dt.timedelta(days=days)).date().isoformat()
         self.ads = {k: a for k, a in self.ads.items() if a["seen"] >= limit}

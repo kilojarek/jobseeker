@@ -8,6 +8,8 @@ On the 1st and 15th of each month, GitHub Actions:
 2. has Claude judge them (`run.py judge`),
 3. rebuilds the page (`run.py build`).
 
+If GitHub misses a start, it tries again on the next two days.
+
 The page shows a warning when a site can't be read or judging fails.
 
 It reads sites politely: honest client name, robots.txt, a pause between requests, and no way around a refusal. Advert texts are not stored here.
