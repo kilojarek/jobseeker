@@ -3513,9 +3513,9 @@
   "listed": "2027-01-01",
   "seen": "2026-12-25",
   "source": "University of Warsaw",
-  "state": "to read",
+  "state": "unreadable",
   "title": "University of Warsaw competition WZ/SD-215/2026",
-  "tries": 2,
+  "tries": 3,
   "url": "https://konkursydlanauczycieli.uw.edu.pl/api/document/4299/datafile/pdf"
  },
  "University of Warsaw:4300": {
@@ -3642,9 +3642,9 @@
   "listed": "2027-01-01",
   "seen": "2026-12-25",
   "source": "University of Warsaw",
-  "state": "to read",
+  "state": "unreadable",
   "title": "University of Warsaw competition WZ/SD-217/2026",
-  "tries": 2,
+  "tries": 3,
   "url": "https://konkursydlanauczycieli.uw.edu.pl/api/document/4315/datafile/pdf"
  },
  "University of Warsaw:4316": {
